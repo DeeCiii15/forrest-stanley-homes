@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { Jost, Newsreader } from "next/font/google";
 import { Suspense } from "react";
 import { JsonLd } from "@/components/json-ld";
@@ -113,6 +114,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </main>
         <SiteFooter />
         <MobileCallBar />
+        <Analytics />
       </body>
     </html>
   );
