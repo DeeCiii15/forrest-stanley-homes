@@ -1,26 +1,286 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-paper: #f6f5f2;
+  --color-paper-deep: #eceae4;
+  --color-ink: #161513;
+  --color-muted: #5c5852;
+  --color-navy: #002040;
+  --color-navy-deep: #001428;
+  --color-brass: #002040;
+  --color-line: #e3e0d8;
+  --font-serif: var(--font-display), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-source), "Avenir Next", "Segoe UI", sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color-scheme: light;
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+}
+
+.navy-cross {
+  background-color: var(--color-navy);
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 22px,
+      rgba(255, 255, 255, 0.045) 22px,
+      rgba(255, 255, 255, 0.045) 23px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 22px,
+      rgba(255, 255, 255, 0.045) 22px,
+      rgba(255, 255, 255, 0.045) 23px
+    );
+}
+
+::selection {
+  background: var(--color-navy);
+  color: var(--color-paper);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hero-rise {
+  animation: rise 1.05s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.delay-1 {
+  animation-delay: 0.12s;
+}
+
+.delay-2 {
+  animation-delay: 0.26s;
+}
+
+.delay-3 {
+  animation-delay: 0.42s;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition:
+    opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-in {
+  opacity: 1;
+  transform: none;
+}
+
+.swap-in {
+  animation: rise 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.portrait-drift {
+  animation: drift 18s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes drift {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: ticker 42s linear infinite;
+}
+
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes ticker {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.script-hold {
+  opacity: 0;
+}
+
+.script-char {
+  display: inline-block;
+  animation: script-write 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes script-write {
+  from {
+    opacity: 0;
+    transform: translateX(0.7em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.path-rule-in {
+  animation: rule-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) 1.05s both;
+}
+
+@keyframes rule-in {
+  from {
+    opacity: 0;
+    transform: scaleX(0.2);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.fly-hold-left,
+.fly-hold-right {
+  opacity: 0;
+}
+
+.fly-buy {
+  animation: fly-left 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.28s both;
+}
+
+.fly-sell {
+  animation: fly-right 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.28s both;
+}
+
+@keyframes fly-left {
+  from {
+    opacity: 0;
+    transform: translateX(-4.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fly-right {
+  from {
+    opacity: 0;
+    transform: translateX(4.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.city-pan {
+  animation: city-pan 46s ease-in-out infinite alternate;
+}
+
+@keyframes city-pan {
+  from {
+    transform: scale(1.12) translate3d(-3%, 0, 0);
+  }
+  to {
+    transform: scale(1.12) translate3d(3%, 0, 0);
+  }
+}
+
+.review-slide {
+  opacity: 0;
+  animation: review-fade 56s infinite;
+}
+
+@keyframes review-fade {
+  0%,
+  12.5% {
+    opacity: 1;
+  }
+  14.5%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-rise,
+  .swap-in,
+  .reveal,
+  .portrait-drift,
+  .city-pan,
+  .script-char,
+  .path-rule-in,
+  .fly-buy,
+  .fly-sell {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .script-hold,
+  .fly-hold-left,
+  .fly-hold-right {
+    opacity: 1;
+  }
+
+  .review-slide {
+    animation: none;
+    opacity: 0;
+  }
+
+  .review-slide-first {
+    opacity: 1;
+  }
+
+  .marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+    width: auto;
+    padding-inline: 1.25rem;
+  }
+
+  .marquee-clone {
+    display: none;
+  }
 }
