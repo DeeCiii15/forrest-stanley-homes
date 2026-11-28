@@ -71,30 +71,41 @@ export default function HomePage() {
               </h2>
               <div className="mt-4 max-w-md space-y-4 text-base leading-7 font-light text-muted">
                 <p>
-                  I started in real estate because I like working with people.
-                  I enjoy helping someone find the home they have been hoping
-                  for, and I enjoy helping someone else sell when it is time
-                  to move on. The paperwork has to be right. The people are
-                  why I stayed with it.
+                  Realizing how much I love working with people, I began my
+                  real estate career in 1999. For nearly 28 years now, it has
+                  been my pleasure to take buyers and sellers through the
+                  entire real estate process. I&apos;m always available and
+                  present from start to finish.
                 </p>
                 <p>
-                  I have been doing that since 1999. Along the way I was
-                  president of the Pee Dee Realtors Association, REALTOR® of
-                  the Year, and the 2019 Best REALTOR® in the Best of the Pee
-                  Dee contest. I am a mega-million dollar producer. I also
-                  hold the National Association of REALTORS® Referral and
-                  Relocation Certification, which is the part that matters when
-                  a transfer, a hospital, or the university is why someone is
-                  looking at Florence from another state.
+                  As a co-owner of Palmetto Group, Realtors® in Florence, SC,
+                  where I&apos;m a REALTOR® and the Relocation Director, I
+                  assist homeowners with selling their current home as well as
+                  helping buyers find their dream home.
                 </p>
                 <p>
-                  People who have worked with me tend to talk about the
-                  practical things. I know the streets. I answer. I&apos;m
-                  present until the closing is complete. If you are buying, I
-                  would rather narrow the search than fill a Saturday with
-                  houses that were never going to work. If you are selling, the
-                  first conversation is what similar homes nearby actually sold
-                  for.
+                  I hold the National Association of REALTORS® Referral and
+                  Relocation Certification which allows me to also expertly
+                  assist corporate buyers and sellers when they are transferring
+                  into the area or relocating out of the area.
+                </p>
+                <p>
+                  I have been blessed to consistently be a mega-million dollar
+                  top producer.
+                </p>
+                <p>
+                  I served as president of the Pee Dee Realtors® Association in
+                  2013, REALTOR® of the year in 2014, and the 2019 Best
+                  REALTOR® in the Best of the Pee Dee.
+                </p>
+                <p>
+                  As a husband, father, and grandfather, family is incredibly
+                  important to me, and so is the place we call home.
+                </p>
+                <p>
+                  As an individual, a couple, or a family, it is always my
+                  pleasure and privilege to help you with all of your real
+                  estate needs.
                 </p>
               </div>
             </div>
